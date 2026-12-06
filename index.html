@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta name="AIGC" content="{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;CherryStudio&quot;,&quot;ProduceID&quot;:&quot;01a24c23-d1dc-74fc-b4e4-03c9995bb4dd&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;CherryStudio&quot;,&quot;PropagateID&quot;:&quot;01a24c23-d1dc-74fc-b4e4-03c9995bb4dd&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}"><meta name="author" content="Cherry Studio"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Velvet VN"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#171d25"></head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Velvet VN · Rout My</title>
+<html lang="ru"><head><meta name="AIGC" content="{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;CherryStudio&quot;,&quot;ProduceID&quot;:&quot;01a24c79-f797-779a-9460-335c7c2e8b94&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;CherryStudio&quot;,&quot;PropagateID&quot;:&quot;01a24c79-f797-779a-9460-335c7c2e8b94&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}"><meta name="author" content="Cherry Studio"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Velvet VN"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#171d25"></head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Velvet VN · Rout My</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui;color:#f6ece8;background:#100c12}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{background:#4c1b2a;color:#fff;border:1px solid #a56169;border-radius:10px;padding:10px;cursor:pointer}button:disabled{opacity:.45;cursor:wait}input,textarea,select{width:100%;background:#1b151e;color:#fff;border:1px solid #68505e;border-radius:8px;padding:10px;margin:5px 0 12px}textarea{min-height:100px;resize:vertical}label{display:block;color:#dcbac1}small{color:#c3aeb7}header{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;gap:8px;padding:12px;background:linear-gradient(#120c18,transparent);flex-wrap:wrap}header b{margin-right:auto;align-self:center;letter-spacing:2px}#stage{height:100dvh;min-height:600px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#513348,#161522 55%,#08090e)}#bg{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.8}#sprite{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:93%;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 22px #0006)}img:not([src]),img[src=""]{display:none}#dialogue{position:absolute;bottom:0;width:min(100%,850px);left:50%;transform:translateX(-50%);padding:14px 16px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b090ded 24%)}#name{background:linear-gradient(100deg,#51111d,#872f39aa,#37101e);border:1px solid #a85e64;padding:13px 20px;font:bold 23px Georgia;border-radius:14px 14px 0 0}#line{background:#100d14d9;padding:20px;min-height:125px;max-height:32dvh;overflow:auto;font:22px/1.5 Georgia;white-space:pre-wrap;border:1px solid #65404e;border-top:0}#answer{min-height:62px;max-height:110px;margin-bottom:8px;background:#130f19e8}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}#status{font-size:13px;color:#e8bbc3;min-height:22px;margin:8px 0}.panel{position:fixed;inset:0;z-index:5;background:#100d15f8;overflow:auto;padding:20px max(18px,calc((100vw - 900px)/2));display:none}.panel.open{display:block}h1,h2{font-family:Georgia}h1{color:#ebbdc6}section{padding:18px;border:1px solid #50323f;border-radius:16px;margin:18px 0;background:#20152080}details{margin:14px 0}summary{cursor:pointer;color:#efbac6;font-weight:bold;margin-bottom:14px}.card{padding:12px;border-left:2px solid #894453;margin:12px 0;background:#140f18}#cut{position:fixed;inset:0;background:#050407;z-index:10;display:none}#cut.open{display:flex;align-items:center;justify-content:center}#cut img{width:100%;height:100%;object-fit:contain}#cut button{position:absolute;right:15px;top:15px}#audio{width:100%;height:32px;margin-top:8px}#history{white-space:pre-wrap;line-height:1.6}a{color:#efbbc7}
 
@@ -209,6 +209,66 @@ button(resetPanel,'Начать ВСЮ историю с начала',()=>perfo
 resetSeries=async function(){if(busy){say('Дождись завершения запроса или останови его в меню.');return}resetPanel.classList.add('open')};on('reset',resetSeries);$('reset').textContent='Начать историю / серию заново';for(const root of [seriesControls,gameMenu])for(const b of root.querySelectorAll('button'))if(/Сбросить.*сери/i.test(b.textContent))b.onclick=()=>resetSeries().catch(error);
 async function performReset(all){if(busy)return;clearTimeout(saveTimer);pull();await persist();const before=structuredClone(s);await new Promise((ok,no)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(before,'backup:'+s.storyId);tx.oncomplete=ok;tx.onerror=()=>no(tx.error)});const empty={history:[],scenes:[],index:0,memory:'',cutPrompt:'',lastCut:'',turnGate:{mode:'continue',speaker:'',reason:''},expectsResponse:false,textLayoutVersion:2};Object.assign(s,all?empty:structuredClone(s.seriesStart||empty));if(all){s.seriesNumber=1;s.seriesStart=structuredClone(empty)}pendingPlayerParts=null;lastPage=null;stopAudio();$('cut').classList.remove('open');$('cutImg').removeAttribute('src');fill();clearSceneDisplay();render();if(!s.scenes.length){$('line').textContent='История готова начаться заново. Коснись экрана.';$('answer').disabled=false}await persist();resetPanel.classList.remove('open');$('settings').classList.remove('open');library.classList.remove('open');reply.classList.remove('open');say(all?'Сюжет очищен: история начнётся заново.':'Возврат к началу серии сохранён.')}
 button(seriesControls,'Восстановить прогресс перед последним сбросом',async()=>{if(busy)return;const backup=await new Promise((ok,no)=>{const r=db.transaction('state').objectStore('state').get('backup:'+s.storyId);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});if(!backup)throw Error('Резервная копия сброса не найдена.');clearTimeout(saveTimer);s=validate(backup);fill();clearSceneDisplay();render();await persist();say('Прогресс до последнего сброса восстановлен.')});
+
+
+// Contextual reply sheet and character-wide framing (2026-12).
+const contextualInstructions=instructions;
+instructions=function(input){return contextualInstructions(input)+' Останавливай генерацию непосредственно перед необходимыми словами или действием пользователя. Если NPC ожидает ответа персоны, обязательно укажи turn_gate.mode=reply, точный speaker и addressee=user в последней реплике. Если нужно действие или решение, укажи mode=decision и конкретную reason. Не продолжай события за точку такого выбора. Для обычного повествования mode=continue. Не создавай искусственные вопросы ради остановки.'};
+const replyContext=node('p');replyContext.style.cssText='font-size:13px;line-height:1.4;max-height:18dvh;overflow:auto;color:#dccbd8';reply.firstElementChild.after(replyContext);
+actionDetails.open=true;
+const autoOpened=new WeakSet();let replyTimer;
+function scheduleContextReply(){
+ clearTimeout(replyTimer);
+ const scene=current();
+ if(!scene||s.index!==s.scenes.length-1||!s.expectsResponse||autoOpened.has(scene))return;
+ replyTimer=setTimeout(()=>{
+  if(current()!==scene||busy||document.querySelector('.panel.open,#cut.open,#gameMenu.open')||!s.expectsResponse)return;
+  autoOpened.add(scene);replyContext.textContent=(s.turnGate?.mode==='decision'?'Нужно твоё действие или решение. ':'Тебе предлагают ответить. ')+(s.turnGate?.reason||scene.text);
+  $('answer').disabled=false;actionDetails.open=true;reply.classList.add('open');
+ },1100);
+}
+const contextualRender=render;render=function(auto=false){contextualRender(auto);scheduleContextReply()};
+const contextualLock=lock;lock=function(value){contextualLock(value);if(!value)scheduleContextReply();else clearTimeout(replyTimer)};
+const replyObserver=new MutationObserver(()=>{if(!document.querySelector('.panel.open,#cut.open,#gameMenu.open'))scheduleContextReply()});
+for(const el of document.querySelectorAll('.panel,#cut,#gameMenu'))replyObserver.observe(el,{attributes:true,attributeFilter:['class']});
+// Common frame is owned by the character, so newly uploaded emotions inherit it too.
+function sharedFrameFor(owner,sp){return owner?.sharedFraming?owner.frame:(sp?.frame||owner?.frame)}
+const sharedFitElement=fitElement;
+fitElement=function(el,asset,frame,W,H,player){
+ if(el===$('sprite')){const v=chosenSprite();frame=sharedFrameFor(v.owner,v.sp)}
+ else if(el===previewImg)frame=sharedFrameFor(frameOwner,frameSprite);
+ return sharedFitElement(el,asset,frame,W,H,player);
+};
+const sharedBox=node('div');sharedBox.className='card';
+sharedBox.append(node('h2','Единый размер всех эмоций'));
+const sharedStatus=node('p');sharedBox.append(sharedStatus);
+sharedBox.append(node('p','Подстрой выбранный спрайт и нажми «Закрепить всем эмоциям». Масштаб и положение будут общими для этого персонажа, включая новые спрайты. Для одинакового результата исходные изображения должны иметь одинаковые размеры и положение фигуры. Общая калибровка головы подходит для одинаково расположенных лиц.'));
+function updateSharedStatus(){sharedStatus.textContent=frameOwner?(frameOwner.name||'Персона')+': '+(frameOwner.sharedFraming?'общий размер закреплён; ползунки меняют все эмоции':'отдельные настройки спрайтов'): 'Выбери персонажа';}
+button(sharedBox,'Закрепить всем эмоциям персонажа',async()=>{
+ if(!frameOwner||!frameAsset)throw Error('Сначала выбери спрайт.');
+ frameOwner.frame=structuredClone(sharedFrameFor(frameOwner,frameSprite)||{zoom:1,x:0,y:0});frameOwner.sharedFraming=true;
+ await selectFrame();await fitMain();pull();await checkpoint();say('Общий кадр закреплён для всех эмоций: '+(frameOwner.name||'Персона')+'.');
+});
+button(sharedBox,'Вернуть отдельную настройку эмоций',async()=>{
+ if(!frameOwner)return;
+ if(frameOwner.sharedFraming)for(const sp of frameOwner.sprites||[])sp.frame=structuredClone(frameOwner.frame||{});
+ frameOwner.sharedFraming=false;await selectFrame();await fitMain();pull();await checkpoint();
+});
+framing.insertBefore(sharedBox,previewBox);
+const sharedSelectFrame=selectFrame;
+selectFrame=async function(){calibrator.style.display='none';calibTarget=null;headPoints=[];await sharedSelectFrame();const f=sharedFrameFor(frameOwner,frameSprite)||{};for(const k in sliders)sliders[k].value=f[k]??(k==='zoom'?1:0);updateSharedStatus();showFrame()};
+for(const k in sliders)sliders[k].oninput=()=>{
+ if(!frameOwner)return;
+ const owner=frameOwner.sharedFraming?frameOwner:(frameSprite||frameOwner);
+ if(!owner.frame)owner.frame=structuredClone(sharedFrameFor(frameOwner,frameSprite)||{});
+ owner.frame[k]=Number(sliders[k].value);showFrame();fitMain().catch(error);dirty=true;
+};
+for(const b of framing.querySelectorAll('button')){
+ if(b.textContent==='Сбросить кадр к автоматическому')b.onclick=()=>{if(!frameOwner)return;const owner=frameOwner.sharedFraming?frameOwner:(frameSprite||frameOwner);owner.frame={zoom:1,x:0,y:0};dirty=true;selectFrame().catch(error);fitMain().catch(error)};
+ if(b.textContent==='Настроить голову выбранного спрайта'){const previous=b.onclick;b.onclick=()=>{Promise.resolve(previous()).then(()=>{if(frameOwner?.sharedFraming&&calibTarget)calibTarget=frameOwner}).catch(error)}}
+}
+const frameHelp=Array.from(framing.children).find(el=>el.tagName==='P');
+if(frameHelp)frameHelp.textContent='Автокадр убирает прозрачные поля. Можно настроить каждую эмоцию отдельно или закрепить выбранный кадр всему персонажу. Изменения записываются кнопкой «Сохранить кадр и вернуться».';
 
 (async()=>{try{await initDB();storageReady=true;storageStatus('✓ Сохранение загружено из этого браузера')}catch(e){storageFailure(e);say('Хранилище недоступно или сохранение повреждено. Не закрывай страницу без экспорта. '+e.message)}finally{fill();render();gate.remove();storageBanner.style.top='auto';storageBanner.style.bottom='0';if(!s.chatModel)$('settings').classList.add('open')}})();
 </script></html>
